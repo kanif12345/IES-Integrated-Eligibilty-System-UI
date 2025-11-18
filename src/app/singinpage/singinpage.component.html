@@ -1,0 +1,109 @@
+<div class="container">
+
+  <form [formGroup]="signupForm" (ngSubmit)="onSignup()">
+
+    <h2>Create Account</h2>
+
+    <!-- Name -->
+    <div class="input-group">
+      <label>Name</label>
+      <input formControlName="name" type="text" placeholder="Enter full name" required />
+      <small *ngIf="signupForm.get('name')?.touched && signupForm.get('name')?.invalid" class="error">
+        Name is required
+      </small>
+    </div>
+
+    <!-- Username -->
+    <div class="input-group">
+      <label>Username</label>
+      <input formControlName="userName" type="text" placeholder="Enter username" required />
+      <small *ngIf="signupForm.get('userName')?.touched && signupForm.get('userName')?.invalid" class="error">
+        Username is required
+      </small>
+    </div>
+
+    <div class="input-group">
+  <label>Email</label>
+  <input formControlName="email" type="email" placeholder="Enter your email" required />
+
+  <!-- required or invalid format -->
+  <small *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid && !duplicateEmail" class="error">
+    Valid email is required
+  </small>
+
+  <!-- duplicate email error -->
+  <small *ngIf="duplicateEmail" class="error">
+    This email is already registered. Try another one.
+  </small>
+</div>
+
+
+    <!-- Gender -->
+    <div class="input-group">
+      <label>Gender</label>
+      <select formControlName="gender" required>
+        <option value="">Select Gender</option>
+        <option value="MALE">Male</option>
+        <option value="FEMALE">Female</option>
+        <option value="OTHER">Other</option>
+      </select>
+      <small *ngIf="signupForm.get('gender')?.touched && signupForm.get('gender')?.invalid" class="error">
+        Gender is required
+      </small>
+    </div>
+
+    <!-- Date of Birth -->
+    <div class="input-group">
+      <label>Date of Birth</label>
+      <input formControlName="dob" type="date" required />
+      <small *ngIf="signupForm.get('dob')?.touched && signupForm.get('dob')?.invalid" class="error">
+        Date of Birth is required
+      </small>
+    </div>
+
+    <!-- Phone Number -->
+    <div class="input-group">
+      <label>Phone Number</label>
+      <input formControlName="phNo" type="number" placeholder="Enter phone number" required />
+      <small *ngIf="signupForm.get('phNo')?.touched && signupForm.get('phNo')?.invalid" class="error">
+        Phone number is required
+      </small>
+    </div>
+
+    <!-- SSN -->
+    <div class="input-group">
+      <label>SSN</label>
+      <input formControlName="ssn" type="number" placeholder="Enter SSN" required />
+      <small *ngIf="signupForm.get('ssn')?.touched && signupForm.get('ssn')?.invalid" class="error">
+        SSN is required
+      </small>
+    </div>
+
+    <!-- User Type -->
+    <div class="input-group">
+      <label>User Type</label>
+      <select formControlName="userType" required>
+        <option value="">Select User Type</option>
+        <option value="ADMIN">Admin</option>
+        <option value="EMPLOYEE">Employee</option>
+        <option value="CUSTOMER">Customer</option>
+      </select>
+      <small *ngIf="signupForm.get('userType')?.touched && signupForm.get('userType')?.invalid" class="error">
+        User Type is required
+      </small>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn" >
+      Sign Up
+    </button>
+
+    <div>
+      AllReady User <button type="submit" class="btn-1" routerLink="/login-form">
+        Login
+      </button>
+    </div>
+
+  </form>
+
+</div>

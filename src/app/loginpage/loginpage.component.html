@@ -1,0 +1,43 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <form (ngSubmit)="onLogin()">
+
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="Enter your email" />
+
+        <small *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          Please enter a valid email
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="Enter your password" />
+
+        <small *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          Password must be at least 6 characters
+        </small>
+      </div>
+
+      <!-- Button -->
+      <button type="submit">
+        Login
+      </button>
+    
+
+      <button routerLink="/sing-in" class="button2">
+        SignIn
+      </button>
+
+
+    </form>
+  </div>
+</div>
+
+
